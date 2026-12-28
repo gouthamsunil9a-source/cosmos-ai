@@ -142,6 +142,7 @@ COSMOS_AI/
 ├── pdf_loader.py          # PDF extraction, chunking, and indexing
 ├── planet_data.py         # Planet facts and orbital distances
 ├── requirements.txt
+├── README.md              # Project overview and setup
 ├── templates/             # HTML page templates
 ├── static/                # CSS, JavaScript, and local image fallback
 ├── knowledge_base/PDFs/   # Local source PDFs
