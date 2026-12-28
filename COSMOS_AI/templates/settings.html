@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings — COSMOS AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body><div class="starfield"></div><div class="app-shell">
+  <aside class="sidebar" id="sidebar"><a class="brand" href="/"><span class="brand-mark"><i></i><b></b><em></em></span><span class="brand-name">COSMOS<span>AI</span></span></a>
+    <div class="sidebar-label">MISSION CONTROL</div><a class="sidebar-link" href="/">Home</a><a class="sidebar-link" href="/solar-system">Solar System</a><a class="sidebar-link" href="/explorer">Space Explorer</a><a class="sidebar-link" href="/journey">Journey</a><a class="sidebar-link" href="/chat">COSMOS AI Chat</a>
+    <a class="sidebar-link" href="/knowledge"><span class="nav-icon"><i data-lucide="database"></i></span> Knowledge Base</a><a class="sidebar-link active" href="/settings"><span class="nav-icon"><i data-lucide="settings-2"></i></span> Settings</a>
+    <div class="sidebar-bottom"><div class="connection"><span class="status-dot"></span> Local workspace</div><div class="profile"><span class="avatar-orbit">C</span><span><b>Explorer</b><small>Local workspace</small></span></div></div>
+  </aside>
+  <main class="main-panel"><header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><a class="topbar-context" href="/">← <span class="muted">Back to home</span></a><span class="model-badge"><span></span> PREFERENCES</span></header>
+    <section class="page-scroll"><div class="page-heading"><div class="hero-eyebrow"><span class="eyebrow-line"></span> MAKE IT YOURS</div><h1>Preferences</h1><p>Personalize your COSMOS AI experience.</p></div>
+      <div class="settings-card"><div class="settings-icon"><i data-lucide="sun-moon"></i></div><div class="settings-copy"><b>Appearance</b><p>Choose your preferred interface theme.</p></div><div class="theme-options"><button class="theme-option" data-theme-option="dark">☾ <span>Dark</span></button><button class="theme-option" data-theme-option="light">☼ <span>Light</span></button></div></div>
+      <div class="settings-card"><div class="settings-icon">✧</div><div class="settings-copy"><b>AI model</b><p>The model configured for local Ollama inference.</p></div><span class="settings-value" data-model-name>Llama 3.2</span></div>
+      <div class="settings-card"><div class="settings-icon">⌘</div><div class="settings-copy"><b>Knowledge retrieval</b><p>Vector search uses your local PDF library. Answers with weak retrieval matches are withheld.</p></div><a class="settings-link" href="/knowledge">Manage library →</a></div>
+      <div class="privacy-note"><span>◇</span><div><b>Local-first AI</b><p>Chat history is stored in this project’s local SQLite database. Prompts are sent only to your configured Ollama service.</p></div></div>
+    </section>
+  </main></div><script src="{{ url_for('static', filename='js/app.js') }}"></script><script src="https://unpkg.com/lucide@latest"></script><script>window.lucide?.createIcons();</script></body></html>

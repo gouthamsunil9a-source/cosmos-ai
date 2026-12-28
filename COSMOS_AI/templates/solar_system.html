@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#03050a">
+  <title>Solar System — COSMOS AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/exploration.css') }}?v=3">
+</head>
+<body><div class="starfield" aria-hidden="true"></div><div class="app-shell">
+  {% include "_explore_sidebar.html" %}
+  <main class="main-panel explore-main">
+    <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="topbar-context"><span class="mini-orbit">✳</span> Solar System <span class="crumb-dot">·</span><span class="muted">Planetary field guide</span></div><div class="topbar-right"><span class="model-badge">NASA PLANET DATA</span></div></header>
+    <section class="page-scroll explore-page">
+      <div class="page-heading"><div class="hero-eyebrow"><span class="eyebrow-line"></span> EIGHT WORLDS · ONE STAR</div><h1>Our Solar <span>System</span></h1><p>Select a planet to discover its scale, orbit, and NASA mission imagery. Orbital spacing and sizes are visual approximations.</p></div>
+      <div class="solar-layout">
+        <section class="solar-stage glass-panel" aria-label="Interactive diagram of the Solar System">
+          <div class="solar-system" id="solar-system" aria-label="Clickable planet orbit diagram">
+            <div class="sun-core" title="The Sun"><span>Sun</span></div>
+            <div class="orbit-track mercury-orbit" data-orbit="mercury"><button class="orbit-planet mercury" data-planet="mercury" aria-label="Explore Mercury"><span class="planet-ball"></span><span class="planet-label">Mercury</span></button></div>
+            <div class="orbit-track venus-orbit" data-orbit="venus"><button class="orbit-planet venus" data-planet="venus" aria-label="Explore Venus"><span class="planet-ball"></span><span class="planet-label">Venus</span></button></div>
+            <div class="orbit-track earth-orbit" data-orbit="earth"><button class="orbit-planet earth" data-planet="earth" aria-label="Explore Earth"><span class="planet-ball"></span><span class="planet-label">Earth</span></button></div>
+            <div class="orbit-track mars-orbit" data-orbit="mars"><button class="orbit-planet mars" data-planet="mars" aria-label="Explore Mars"><span class="planet-ball"></span><span class="planet-label">Mars</span></button></div>
+            <div class="orbit-track jupiter-orbit" data-orbit="jupiter"><button class="orbit-planet jupiter" data-planet="jupiter" aria-label="Explore Jupiter"><span class="planet-ball"></span><span class="planet-label">Jupiter</span></button></div>
+            <div class="orbit-track saturn-orbit" data-orbit="saturn"><button class="orbit-planet saturn" data-planet="saturn" aria-label="Explore Saturn"><span class="planet-ball"></span><span class="planet-label">Saturn</span></button></div>
+            <div class="orbit-track uranus-orbit" data-orbit="uranus"><button class="orbit-planet uranus" data-planet="uranus" aria-label="Explore Uranus"><span class="planet-ball"></span><span class="planet-label">Uranus</span></button></div>
+            <div class="orbit-track neptune-orbit" data-orbit="neptune"><button class="orbit-planet neptune" data-planet="neptune" aria-label="Explore Neptune"><span class="planet-ball"></span><span class="planet-label">Neptune</span></button></div>
+          </div>
+          <div class="solar-legend"><span><i class="legend-dot"></i> Planet paths are compressed</span><span>Tap a world to inspect</span></div>
+        </section>
+        <aside class="planet-detail glass-panel" id="planet-detail" aria-live="polite">
+          <div class="planet-detail-image"><img id="planet-image" src="{{ url_for('static', filename='images/image-unavailable.svg') }}" alt="NASA image of the selected planet"><span class="image-source-tag">NASA IMAGE LIBRARY</span><span class="image-loading" id="planet-image-loading" hidden>Loading NASA image…</span></div>
+          <div class="planet-detail-body"><div class="planet-kicker" id="planet-type">SELECT A PLANET</div><h2 id="planet-name">Choose a world</h2><p id="planet-intro">Click any planet in the orbit map to open its field guide.</p>
+            <div class="planet-stat-grid" id="planet-stats"></div>
+            <div class="planet-facts"><h3>In the field</h3><ul id="planet-facts"><li>Select a planet to reveal NASA facts.</li></ul></div>
+            <div class="planet-credit" id="planet-credit">Planet facts: NASA Solar System Exploration</div>
+            <div class="planet-actions"><a id="planet-source-link" class="quiet-link" href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener noreferrer">NASA facts <span>↗</span></a><a id="ask-planet" class="button button-primary" href="/chat">Ask COSMOS AI <span>→</span></a></div>
+          </div>
+        </aside>
+      </div>
+      <p class="science-note">Planet distances are average orbital distances; periods and moon counts are NASA-reported rounded values and may be updated as observations improve. See the linked NASA fact pages for details.</p>
+    </section>
+  </main>
+</div><div class="toast-region" id="toast-region" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script><script src="{{ url_for('static', filename='js/solar-system.js') }}"></script><script src="https://unpkg.com/lucide@latest"></script><script>window.lucide?.createIcons();</script></body></html>

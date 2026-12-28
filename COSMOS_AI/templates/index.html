@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b17">
+  <title>COSMOS AI — Explore the Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="COSMOS AI home">
+        <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+        <span class="brand-name">COSMOS<span>AI</span></span>
+      </a>
+      <div class="sidebar-label">MISSION CONTROL</div>
+      <nav class="chat-explore-nav" aria-label="Explore COSMOS AI">
+        <a class="sidebar-link" href="/"><span class="nav-icon">⌂</span> Home</a>
+        <a class="sidebar-link" href="/solar-system"><span class="nav-icon">◎</span> Solar System</a>
+        <a class="sidebar-link" href="/explorer"><span class="nav-icon">✧</span> Space Explorer</a>
+        <a class="sidebar-link" href="/journey"><span class="nav-icon">➤</span> Journey</a>
+      </nav>
+      <button class="button button-primary new-chat" id="new-chat"><span>＋</span> New chat</button>
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="chat-search" type="search" placeholder="Search conversations" aria-label="Search conversations"></label>
+      <div class="sidebar-label">YOUR SPACE <span>—</span></div>
+      <div class="conversation-list" id="conversation-list" aria-live="polite"></div>
+      <a class="sidebar-link active" href="/chat"><span class="nav-icon">◌</span> COSMOS AI Chat</a>
+      <a class="sidebar-link" href="/knowledge"><span class="nav-icon"><i data-lucide="database"></i></span> Knowledge Base <span class="nav-arrow">↗</span></a>
+      <a class="sidebar-link" href="/settings"><span class="nav-icon"><i data-lucide="settings-2"></i></span> Settings <span class="nav-arrow">↗</span></a>
+      <div class="sidebar-bottom">
+        <div class="connection"><span class="status-dot" id="status-dot"></span><span id="connection-label">Connecting to COSMOS</span></div>
+        <div class="profile"><span class="avatar-orbit">C</span><span><b>Explorer</b><small>Local workspace</small></span><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="topbar-context"><span class="mini-orbit">✳</span> Space &amp; Astronomy <span class="crumb-dot">·</span> <span class="muted">Knowledge assistant</span></div>
+        <div class="topbar-right"><span class="model-badge"><span></span><i data-model-name>LLAMA 3.2</i></span><button class="icon-button" id="clear-chat" aria-label="Clear conversation" title="Clear conversation"><i data-lucide="trash-2"></i></button><button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i data-lucide="sun"></i></button></div>
+      </header>
+
+      <section class="chat-scroll" id="chat-scroll">
+        <div class="welcome" id="welcome">
+          <div class="hero-eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL SPACE GUIDE <span class="eyebrow-line"></span></div>
+          <div class="hero-symbol" aria-hidden="true"><div class="planet-ring"></div><div class="planet-core"></div><span class="planet-spark">✦</span></div>
+          <h1>Your gateway to<br><span>the universe.</span></h1>
+          <p class="hero-copy">Discover galaxies, explore distant planets, understand black holes, and uncover the mysteries of space — grounded in your astronomy library.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="How did the universe begin?"><span class="suggestion-icon violet">✧</span><span><b>Cosmic beginnings</b><small>How did the universe begin?</small></span><i>↗</i></button>
+            <button class="suggestion-card" data-prompt="What happens inside a black hole?"><span class="suggestion-icon blue">◉</span><span><b>Into the unknown</b><small>What happens inside a black hole?</small></span><i>↗</i></button>
+            <button class="suggestion-card" data-prompt="How are stars formed?"><span class="suggestion-icon gold">✦</span><span><b>Stellar nurseries</b><small>How are stars formed?</small></span><i>↗</i></button>
+            <button class="suggestion-card" data-prompt="Can humans live on Mars?"><span class="suggestion-icon red">◌</span><span><b>Our next home?</b><small>Can humans live on Mars?</small></span><i>↗</i></button>
+            <button class="suggestion-card" data-prompt="What are exoplanets?"><span class="suggestion-icon cyan">⟡</span><span><b>Worlds beyond</b><small>What are exoplanets?</small></span><i>↗</i></button>
+            <button class="suggestion-card" data-prompt="What is the James Webb Space Telescope?"><span class="suggestion-icon pink">⌁</span><span><b>Eyes in the cosmos</b><small>What is the James Webb Space Telescope?</small></span><i>↗</i></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="composer" id="composer">
+          <textarea id="message-input" rows="1" maxlength="8000" placeholder="Ask the universe anything..." aria-label="Your message"></textarea>
+          <div class="composer-controls">
+            <div class="composer-hint"><span class="sparkle">✧</span> Answers are grounded in your knowledge base</div>
+            <div class="composer-actions">
+              <label class="attach-button" title="Upload a PDF"><input id="pdf-upload" type="file" accept="application/pdf,.pdf" hidden><span>＋</span></label>
+              <button class="send-button" id="send-button" aria-label="Send message" disabled>↑</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-note">COSMOS AI can make mistakes. Verify important scientific information with its cited sources.</div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>window.lucide?.createIcons();</script>
+</body>
+</html>

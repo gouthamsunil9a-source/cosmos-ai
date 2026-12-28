@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#03050a">
+  <title>Journey Through the Solar System — COSMOS AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/exploration.css') }}?v=3">
+</head>
+<body><div class="starfield" aria-hidden="true"></div><div class="app-shell">
+  {% include "_explore_sidebar.html" %}
+  <main class="main-panel explore-main">
+    <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="topbar-context"><span class="mini-orbit">✳</span> Interplanetary route <span class="crumb-dot">·</span><span class="muted">Sun → Neptune</span></div><div class="topbar-right"><span class="model-badge">DISTANCE SIMULATOR</span></div></header>
+    <section class="page-scroll explore-page journey-page">
+      <div class="page-heading"><div class="hero-eyebrow"><span class="eyebrow-line"></span> A SCALE OF ITS OWN</div><h1>Journey through<br>the <span>Solar System</span></h1><p>Set a course from the Sun to Neptune and watch the astronomical unit counter climb across almost 4.5 billion kilometres.</p></div>
+      <section class="journey-console glass-panel">
+        <div class="journey-readout"><div><span class="readout-label">DISTANCE FROM THE SUN</span><strong id="distance-readout">0 km</strong><small id="au-readout">0 AU</small></div><div class="approach-readout"><span class="readout-label">APPROACHING</span><strong id="approach-readout">Mercury</strong><small id="journey-time">Ready for departure</small></div></div>
+        <div class="route-track-wrap"><div class="route-track" id="route-track"><div class="route-glow"></div><div class="route-progress" id="route-progress"></div><div class="spacecraft" id="spacecraft" aria-label="Spacecraft position">✦</div><div class="route-markers" id="route-markers"></div></div><div class="route-endpoints"><span>☼ Sun</span><span>Neptune · 4.50 billion km</span></div></div>
+        <div class="journey-controls"><div class="playback-buttons"><button class="journey-button primary" id="journey-play" aria-label="Play journey">▶ <span>Play</span></button><button class="journey-button" id="journey-pause" aria-label="Pause journey" disabled>Ⅱ <span>Pause</span></button><button class="journey-button" id="journey-restart" aria-label="Restart journey">↺ <span>Restart</span></button></div><label class="speed-control">SPEED <select id="journey-speed" aria-label="Journey speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+        <div class="journey-progress-row"><span>DEPARTURE</span><div class="journey-progress"><i id="journey-progress-bar"></i></div><span id="journey-progress-label">0%</span></div>
+      </section>
+      <div class="journey-note"><span class="note-icon">ⓘ</span><div><b>Distances are real; the display is compressed.</b><p>Marker positions use a logarithmic layout so the inner planets remain visible. The live counter interpolates their average orbital distances in kilometres and astronomical units (AU). This is an illustration, not a spacecraft trajectory or travel-time forecast.</p></div></div>
+      <div class="journey-worlds" id="journey-worlds"></div>
+    </section>
+  </main>
+</div><div class="toast-region" id="toast-region" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script><script src="{{ url_for('static', filename='js/journey.js') }}"></script><script src="https://unpkg.com/lucide@latest"></script><script>window.lucide?.createIcons();</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#03050a">
+  <title>Space Explorer — COSMOS AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/exploration.css') }}?v=3">
+</head>
+<body><div class="starfield" aria-hidden="true"></div><div class="app-shell">
+  {% include "_explore_sidebar.html" %}
+  <main class="main-panel explore-main">
+    <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="topbar-context"><span class="mini-orbit">✳</span> Space Explorer <span class="crumb-dot">·</span><span class="muted">NASA Image Library</span></div><div class="topbar-right"><span class="model-badge"><span class="status-dot"></span> PUBLIC NASA MEDIA</span></div></header>
+    <section class="page-scroll explore-page gallery-page">
+      <div class="page-heading"><div class="hero-eyebrow"><span class="eyebrow-line"></span> A WINDOW INTO THE COSMOS</div><h1>Space <span>Explorer</span></h1><p>Search real imagery from NASA missions, observatories, and the wider universe. Every image is fetched live from NASA's public library.</p></div>
+      <div class="gallery-toolbar"><div class="gallery-search"><span>⌕</span><input id="gallery-search" type="search" value="nebula" placeholder="Search NASA imagery…" aria-label="Search NASA images"><button id="gallery-search-button" aria-label="Search">Search <span>→</span></button></div>
+        <div class="gallery-filters" aria-label="Popular NASA image searches"><button class="filter-chip active" data-query="nebula">Nebulae</button><button class="filter-chip" data-query="galaxy">Galaxies</button><button class="filter-chip" data-query="James Webb Space Telescope">James Webb</button><button class="filter-chip" data-query="Hubble Space Telescope">Hubble</button><button class="filter-chip" data-query="black hole">Black holes</button><button class="filter-chip" data-query="planet NASA">Planets</button></div>
+      </div>
+      <div class="gallery-status"><span id="gallery-caption">NASA Image and Video Library</span><span id="gallery-count"></span></div>
+      <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+      <div class="gallery-pagination"><button id="gallery-prev" class="quiet-button" disabled>← Previous</button><span id="gallery-page-label">Page 1</span><button id="gallery-next" class="quiet-button">Next →</button></div>
+      <div class="media-usage-note"><b>Image credits &amp; use</b><span>Media is supplied by NASA's Image and Video Library. NASA material is generally not subject to U.S. copyright, but some items may contain third-party copyrighted material. The creator and NASA source are displayed when provided in NASA metadata; check the linked record before reuse.</span></div>
+    </section>
+  </main>
+</div>
+<dialog class="image-lightbox" id="image-lightbox"><button class="lightbox-close" id="lightbox-close" aria-label="Close image">×</button><img id="lightbox-image" src="{{ url_for('static', filename='images/image-unavailable.svg') }}" alt=""><div class="lightbox-caption"><b id="lightbox-title"></b><span id="lightbox-description"></span><a id="lightbox-source" href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer">View NASA archive record ↗</a></div></dialog>
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script><script src="{{ url_for('static', filename='js/explorer.js') }}"></script><script src="https://unpkg.com/lucide@latest"></script><script>window.lucide?.createIcons();</script></body></html>

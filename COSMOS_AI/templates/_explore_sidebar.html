@@ -1,0 +1,20 @@
+<aside class="sidebar explore-sidebar" id="sidebar">
+  <a class="brand" href="/" aria-label="COSMOS AI home">
+    <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+    <span class="brand-name">COSMOS<span>AI</span></span>
+  </a>
+  <div class="sidebar-label">MISSION CONTROL</div>
+  <nav class="explore-nav" aria-label="Main navigation">
+    <a class="sidebar-link{% if request.path == '/' %} active{% endif %}" href="/"><span class="nav-icon">⌂</span> Home</a>
+    <a class="sidebar-link{% if request.path == '/solar-system' %} active{% endif %}" href="/solar-system"><span class="nav-icon">◎</span> Solar System</a>
+    <a class="sidebar-link{% if request.path == '/explorer' %} active{% endif %}" href="/explorer"><span class="nav-icon">✧</span> Space Explorer</a>
+    <a class="sidebar-link{% if request.path == '/journey' %} active{% endif %}" href="/journey"><span class="nav-icon">➤</span> Journey</a>
+    <a class="sidebar-link{% if request.path == '/chat' %} active{% endif %}" href="/chat"><span class="nav-icon">◌</span> COSMOS AI Chat</a>
+    <a class="sidebar-link{% if request.path == '/knowledge' %} active{% endif %}" href="/knowledge"><span class="nav-icon">⌘</span> Knowledge Base</a>
+    <a class="sidebar-link{% if request.path == '/settings' %} active{% endif %}" href="/settings"><span class="nav-icon">⚙</span> Settings</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="connection"><span class="status-dot" id="status-dot"></span><span id="connection-label">Local COSMOS workspace</span></div>
+    <div class="profile"><span class="avatar-orbit">C</span><span><b>Explorer</b><small>Mission control</small></span></div>
+  </div>
+</aside>

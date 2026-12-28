@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#03050a">
+  <title>COSMOS AI — Explore the Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/exploration.css') }}?v=3">
+</head>
+<body><div class="starfield" aria-hidden="true"></div><div class="app-shell">
+  {% include "_explore_sidebar.html" %}
+  <main class="main-panel explore-main">
+    <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="topbar-context"><span class="mini-orbit">✳</span> Deep space, within reach</div><div class="topbar-right"><span class="model-badge"><span></span> NASA × COSMOS AI</span></div></header>
+    <section class="home-scroll">
+      <section class="home-hero">
+        <div class="home-hero-copy">
+          <div class="hero-eyebrow"><span class="eyebrow-line"></span> A NEW PERSPECTIVE ON OUR COSMOS</div>
+          <h1>Look closer.<br><span>Wonder further.</span></h1>
+          <p>Explore worlds, missions, and the deep sky with NASA imagery and an AI guide grounded in your own space library.</p>
+          <div class="hero-actions"><a class="button button-primary" href="/solar-system">Explore the Solar System <span>↗</span></a><a class="quiet-link" href="/chat">Ask COSMOS AI <span>→</span></a></div>
+          <div class="home-meta"><span class="live-pulse"></span> NASA image library connected <span class="meta-separator">·</span> 8 worlds to explore</div>
+        </div>
+        <div class="featured-visual" id="featured-visual">
+          <div class="featured-loader"><span class="loader-orbit"></span><small>Finding a view from deep space…</small></div>
+          <img id="featured-image" src="{{ url_for('static', filename='images/image-unavailable.svg') }}" alt="NASA space image loading" hidden>
+          <div class="featured-gradient"></div>
+          <a class="featured-credit" id="featured-credit" href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer"><span>NASA IMAGE LIBRARY</span><b id="featured-title">NASA photography, from our archive to your screen</b><small id="featured-creator">NASA · Image and Video Library</small></a>
+        </div>
+      </section>
+      <section class="home-discover">
+        <div class="section-title"><div><div class="section-kicker">CHOOSE YOUR NEXT DESTINATION</div><h2>Explore the extraordinary</h2></div><a class="text-link" href="/explorer">Open space gallery <span>↗</span></a></div>
+        <div class="destination-grid">
+          <a class="destination-card destination-solar" href="/solar-system"><span class="destination-number">01 / WORLDS</span><span class="destination-art solar-art"><i></i><b></b><em></em></span><span class="destination-copy"><b>Our Solar System</b><small>Meet eight planets up close</small></span><span class="destination-arrow">↗</span></a>
+          <a class="destination-card destination-gallery" href="/explorer"><span class="destination-number">02 / DEEP SKY</span><span class="destination-art galaxy-art"><i></i><b></b><em></em></span><span class="destination-copy"><b>Space Explorer</b><small>Browse NASA's image archive</small></span><span class="destination-arrow">↗</span></a>
+          <a class="destination-card destination-journey" href="/journey"><span class="destination-number">03 / DISTANCE</span><span class="destination-art journey-art"><i></i><b></b><em></em></span><span class="destination-copy"><b>Journey outward</b><small>Travel from the Sun to Neptune</small></span><span class="destination-arrow">↗</span></a>
+        </div>
+      </section>
+      <footer class="explore-footer">NASA images are provided by the NASA Image and Video Library. NASA media may include third-party material; creator credits are shown when supplied by NASA.</footer>
+    </section>
+  </main>
+</div><div class="toast-region" id="toast-region" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script><script src="{{ url_for('static', filename='js/home.js') }}"></script><script src="https://unpkg.com/lucide@latest"></script><script>window.lucide?.createIcons();</script></body></html>

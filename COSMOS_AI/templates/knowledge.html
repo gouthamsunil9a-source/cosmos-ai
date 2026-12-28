@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Base — COSMOS AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+</head>
+<body><div class="starfield"></div><div class="app-shell">
+  <aside class="sidebar" id="sidebar"><a class="brand" href="/"><span class="brand-mark"><i></i><b></b><em></em></span><span class="brand-name">COSMOS<span>AI</span></span></a>
+    <div class="sidebar-label">MISSION CONTROL</div><a class="sidebar-link" href="/">Home</a><a class="sidebar-link" href="/solar-system">Solar System</a><a class="sidebar-link" href="/explorer">Space Explorer</a><a class="sidebar-link" href="/journey">Journey</a><a class="sidebar-link" href="/chat">COSMOS AI Chat</a>
+    <a class="sidebar-link active" href="/knowledge"><span class="nav-icon"><i data-lucide="database"></i></span> Knowledge Base</a><a class="sidebar-link" href="/settings"><span class="nav-icon"><i data-lucide="settings-2"></i></span> Settings</a>
+    <div class="sidebar-bottom"><div class="connection"><span class="status-dot"></span> Local workspace</div><div class="profile"><span class="avatar-orbit">C</span><span><b>Explorer</b><small>Local workspace</small></span></div></div>
+  </aside>
+  <main class="main-panel">
+    <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><a class="topbar-context" href="/">← <span class="muted">Back to home</span></a><span class="model-badge"><span></span> KNOWLEDGE</span></header>
+    <section class="page-scroll"><div class="page-heading"><div class="hero-eyebrow"><span class="eyebrow-line"></span> YOUR RESEARCH LIBRARY</div><h1>Knowledge <span>base</span></h1><p>Manage the real documents COSMOS AI searches to answer your questions.</p></div>
+      <div class="kb-summary"><div class="kb-summary-icon">✧</div><div><b>Grounded in your sources</b><p>Only indexed PDF text is used as evidence in answers. Documents stay on this machine.</p></div><div class="kb-counter"><strong id="document-count">—</strong><small>DOCUMENTS</small></div></div>
+      <div class="section-title"><div><h2>Your documents</h2><p id="kb-subtitle">Checking indexed files…</p></div><label class="button button-primary upload-cta"><span>＋</span> Add PDF<input id="knowledge-upload" type="file" accept="application/pdf,.pdf" hidden></label></div>
+      <div class="document-list" id="document-list"></div>
+      <div class="privacy-note"><span>◇</span><div><b>Private by design</b><p>Uploaded files and vector data are stored locally in this project. The PDF text is sent to your local Ollama model when you ask a question.</p></div></div>
+    </section>
+  </main>
+</div><div class="toast-region" id="toast-region" aria-live="polite"></div><script src="{{ url_for('static', filename='js/app.js') }}"></script><script src="{{ url_for('static', filename='js/knowledge.js') }}"></script><script src="https://unpkg.com/lucide@latest"></script><script>window.lucide?.createIcons();</script></body></html>
