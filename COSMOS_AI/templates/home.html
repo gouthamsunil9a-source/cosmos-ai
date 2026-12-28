@@ -1,42 +1,183 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#03050a">
-  <title>COSMOS AI — Explore the Universe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03050a">
+  <meta name="description" content="Explore the Solar System with NASA imagery and COSMOS AI.">
+  <title>Explore the Universe — COSMOS AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/exploration.css') }}?v=3">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}?v=2">
 </head>
-<body><div class="starfield" aria-hidden="true"></div><div class="app-shell">
-  {% include "_explore_sidebar.html" %}
-  <main class="main-panel explore-main">
-    <header class="topbar"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="topbar-context"><span class="mini-orbit">✳</span> Deep space, within reach</div><div class="topbar-right"><span class="model-badge"><span></span> NASA × COSMOS AI</span></div></header>
-    <section class="home-scroll">
-      <section class="home-hero">
-        <div class="home-hero-copy">
-          <div class="hero-eyebrow"><span class="eyebrow-line"></span> A NEW PERSPECTIVE ON OUR COSMOS</div>
-          <h1>Look closer.<br><span>Wonder further.</span></h1>
-          <p>Explore worlds, missions, and the deep sky with NASA imagery and an AI guide grounded in your own space library.</p>
-          <div class="hero-actions"><a class="button button-primary" href="/solar-system">Explore the Solar System <span>↗</span></a><a class="quiet-link" href="/chat">Ask COSMOS AI <span>→</span></a></div>
-          <div class="home-meta"><span class="live-pulse"></span> NASA image library connected <span class="meta-separator">·</span> 8 worlds to explore</div>
+<body class="cinematic-home">
+  <div class="home-space-effects" aria-hidden="true">
+    <div class="home-nebula home-nebula-one"></div>
+    <div class="home-nebula home-nebula-two"></div>
+    <div class="home-star-layer"></div>
+  </div>
+
+  <header class="cinema-nav">
+    <a class="cinema-brand" href="/" aria-label="COSMOS AI home">
+      <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+      <span>COSMOS<span class="brand-ai">AI</span></span>
+    </a>
+    <button class="cinema-menu-toggle" id="cinema-menu-toggle" type="button" aria-expanded="false" aria-controls="cinema-links" aria-label="Open navigation">☰</button>
+    <nav class="cinema-links" id="cinema-links" aria-label="Main navigation">
+      <a href="#solar-explorer">Solar System</a>
+      <a href="/explorer">Space Gallery</a>
+      <a href="/journey">Journey</a>
+      <a class="cinema-nav-chat" href="/chat">COSMOS AI <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cinema-hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="cinema-copy reveal">
+        <div class="cinema-eyebrow"><span></span> A NASA-INSPIRED EXPLORATION PLATFORM</div>
+        <h1 id="hero-title">EXPLORE THE<br><span>UNIVERSE</span></h1>
+        <p>From our home world to the outer dark, discover the scale and beauty of the cosmos.</p>
+        <div class="cinema-actions">
+          <a class="cinema-primary" href="#solar-explorer">Explore the Solar System <span aria-hidden="true">↓</span></a>
+          <a class="cinema-secondary" href="/explorer">Enter Space Explorer <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="featured-visual" id="featured-visual">
-          <div class="featured-loader"><span class="loader-orbit"></span><small>Finding a view from deep space…</small></div>
-          <img id="featured-image" src="{{ url_for('static', filename='images/image-unavailable.svg') }}" alt="NASA space image loading" hidden>
-          <div class="featured-gradient"></div>
-          <a class="featured-credit" id="featured-credit" href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer"><span>NASA IMAGE LIBRARY</span><b id="featured-title">NASA photography, from our archive to your screen</b><small id="featured-creator">NASA · Image and Video Library</small></a>
+        <div class="hero-footnote"><span class="status-pulse"></span> NASA imagery · Live planetary field guide</div>
+      </div>
+
+      <div class="hero-planet parallax-planet" id="hero-planet" aria-label="NASA imagery of Earth">
+        <div class="earth-orbit-glow" aria-hidden="true"></div>
+        <div class="earth-sphere" id="earth-sphere">
+          <img id="featured-image" src="{{ url_for('static', filename='images/image-unavailable.svg') }}" alt="Loading NASA imagery of Earth" hidden>
+          <div class="earth-fallback" aria-hidden="true"></div>
+          <div class="earth-atmosphere" aria-hidden="true"></div>
+          <div class="earth-night-shade" aria-hidden="true"></div>
         </div>
-      </section>
-      <section class="home-discover">
-        <div class="section-title"><div><div class="section-kicker">CHOOSE YOUR NEXT DESTINATION</div><h2>Explore the extraordinary</h2></div><a class="text-link" href="/explorer">Open space gallery <span>↗</span></a></div>
-        <div class="destination-grid">
-          <a class="destination-card destination-solar" href="/solar-system"><span class="destination-number">01 / WORLDS</span><span class="destination-art solar-art"><i></i><b></b><em></em></span><span class="destination-copy"><b>Our Solar System</b><small>Meet eight planets up close</small></span><span class="destination-arrow">↗</span></a>
-          <a class="destination-card destination-gallery" href="/explorer"><span class="destination-number">02 / DEEP SKY</span><span class="destination-art galaxy-art"><i></i><b></b><em></em></span><span class="destination-copy"><b>Space Explorer</b><small>Browse NASA's image archive</small></span><span class="destination-arrow">↗</span></a>
-          <a class="destination-card destination-journey" href="/journey"><span class="destination-number">03 / DISTANCE</span><span class="destination-art journey-art"><i></i><b></b><em></em></span><span class="destination-copy"><b>Journey outward</b><small>Travel from the Sun to Neptune</small></span><span class="destination-arrow">↗</span></a>
+        <div class="hero-planet-caption">
+          <span class="caption-overline">OUR PALE BLUE DOT</span>
+          <a id="featured-credit" href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer">
+            <b id="featured-title">Finding a view of Earth…</b>
+            <small id="featured-creator">NASA Image and Video Library</small>
+          </a>
         </div>
-      </section>
-      <footer class="explore-footer">NASA images are provided by the NASA Image and Video Library. NASA media may include third-party material; creator credits are shown when supplied by NASA.</footer>
+      </div>
+
+      <a class="scroll-cue" href="#solar-explorer" aria-label="Scroll to the interactive Solar System">
+        <span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i>
+      </a>
+      <div class="hero-coordinate" aria-hidden="true">MISSION 01 <span>·</span> EARTH ORBIT</div>
+    </section>
+
+    <section class="solar-experience" id="solar-explorer" aria-labelledby="solar-title">
+      <div class="solar-section-heading reveal">
+        <div>
+          <div class="cinema-eyebrow"><span></span> OUR CELESTIAL NEIGHBORHOOD</div>
+          <h2 id="solar-title">One star.<br><span>Eight worlds.</span></h2>
+        </div>
+        <p>Choose a planet to trace its orbit, bring it into focus, and explore NASA-sourced imagery and planetary facts.</p>
+      </div>
+
+      <div class="solar-explorer-layout reveal">
+        <div class="solar-stage-frame" id="solar-stage-frame">
+          <canvas id="solar-canvas" role="img" aria-label="Interactive three-dimensional Solar System. Use the planet buttons to select a world."></canvas>
+          <div class="solar-scene-vignette" aria-hidden="true"></div>
+          <div class="solar-stage-hud">
+            <span><i></i> SOLAR SYSTEM · LIVE ORBITS</span>
+            <button type="button" id="reset-camera" aria-label="Return to Solar System overview">◎ <span>OVERVIEW</span></button>
+          </div>
+          <div class="solar-loading" id="solar-loading">
+            <span class="loading-orbit"><i></i></span>
+            <b>Aligning the planetary field</b>
+            <small>Preparing the interactive 3D view</small>
+          </div>
+          <div class="solar-fallback" id="solar-fallback" hidden>
+            <b>3D view unavailable</b>
+            <span>Use the planet guide to continue exploring.</span>
+            <a href="/solar-system">Open the Solar System field guide ↗</a>
+          </div>
+          <div class="scene-distance-label" aria-hidden="true">ORBITAL DISTANCES VISUALLY COMPRESSED</div>
+        </div>
+
+        <aside class="planet-info-card" id="planet-info-card" aria-live="polite">
+          <div class="planet-card-topline"><span>FIELD GUIDE</span><span class="planet-card-index" id="planet-index">00 / 08</span></div>
+          <div class="planet-photo" id="planet-photo" hidden>
+            <img id="selected-planet-image" alt="">
+            <span class="planet-photo-loader" id="planet-photo-loader">Loading NASA image…</span>
+            <a class="planet-photo-credit" id="selected-planet-source" href="https://images.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA IMAGE ARCHIVE ↗</a>
+          </div>
+          <div class="planet-card-content">
+            <div class="planet-type-label" id="selected-planet-type">SELECT A PLANET</div>
+            <h3 id="selected-planet-name">Your next world awaits.</h3>
+            <p id="selected-planet-intro">Select any orbiting planet to move the camera and reveal its distance, scale, and NASA field notes.</p>
+            <div class="planet-distance-readout">
+              <span>AVERAGE DISTANCE FROM THE SUN</span>
+              <strong id="selected-planet-distance" aria-live="polite">—</strong>
+              <div class="distance-meter" aria-hidden="true"><i id="distance-meter-fill"></i></div>
+              <small id="selected-planet-au">Select a planet to see its average orbital distance</small>
+            </div>
+            <div class="planet-quick-stats">
+              <div><small>DIAMETER</small><b id="selected-planet-diameter">—</b></div>
+              <div><small>ORBITAL PERIOD</small><b id="selected-planet-period">—</b></div>
+              <div><small>ROTATION</small><b id="selected-planet-rotation">—</b></div>
+              <div><small>KNOWN MOONS</small><b id="selected-planet-moons">—</b></div>
+            </div>
+            <div class="planet-card-actions">
+              <a class="planet-facts-link" id="selected-planet-facts" href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener noreferrer" hidden>NASA facts ↗</a>
+              <a class="planet-ask-link" id="ask-selected-planet" href="/chat" hidden>Ask COSMOS AI <span>→</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="planet-selector-wrap reveal">
+        <div class="planet-selector-label"><span>SELECT A WORLD</span><span>01 — 08</span></div>
+        <div class="planet-selector" id="planet-selector" role="group" aria-label="Select a planet"></div>
+      </div>
+      <p class="scale-disclaimer reveal">Planet sizes and orbital spacing in the 3D scene are illustrative; distances in the field guide are average values. NASA image credits appear with each image.</p>
+    </section>
+
+    <section class="next-destinations" aria-labelledby="destinations-title">
+      <div class="destination-heading reveal">
+        <div>
+          <div class="cinema-eyebrow"><span></span> YOUR NEXT DESTINATION</div>
+          <h2 id="destinations-title">Keep looking up.</h2>
+        </div>
+        <p>Every question opens another window on the universe.</p>
+      </div>
+      <div class="cinema-destination-grid">
+        <a class="cinema-destination reveal" href="/explorer">
+          <span class="destination-number">01 / DEEP SKY</span>
+          <span class="destination-symbol destination-galaxy" aria-hidden="true"></span>
+          <span class="destination-copy"><b>NASA Space Explorer</b><small>Browse real imagery from NASA’s public archive.</small></span>
+          <span class="destination-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="cinema-destination reveal" href="/journey">
+          <span class="destination-number">02 / DISTANCE</span>
+          <span class="destination-symbol destination-journey" aria-hidden="true"></span>
+          <span class="destination-copy"><b>Journey outward</b><small>Follow the vast distances from Sun to Neptune.</small></span>
+          <span class="destination-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="cinema-destination reveal" href="/chat">
+          <span class="destination-number">03 / QUESTIONS</span>
+          <span class="destination-symbol destination-ai" aria-hidden="true">✦</span>
+          <span class="destination-copy"><b>Ask COSMOS AI</b><small>Explore astronomy with answers grounded in your library.</small></span>
+          <span class="destination-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <footer class="cinema-footer">
+        <a class="cinema-brand cinema-brand-footer" href="/"><span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span><span>COSMOS<span class="brand-ai">AI</span></span></a>
+        <span>NASA imagery is credited to its archive record. Planetary paths are not to scale.</span>
+      </footer>
     </section>
   </main>
-</div><div class="toast-region" id="toast-region" aria-live="polite"></div>
-<script src="{{ url_for('static', filename='js/app.js') }}"></script><script src="{{ url_for('static', filename='js/home.js') }}"></script><script src="https://unpkg.com/lucide@latest"></script><script>window.lucide?.createIcons();</script></body></html>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>window.lucide?.createIcons();</script>
+  <script type="module" src="{{ url_for('static', filename='js/home.js') }}?v=2"></script>
+</body>
+</html>

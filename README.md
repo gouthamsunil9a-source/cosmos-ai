@@ -10,7 +10,8 @@ The web app is in [`COSMOS_AI/`](./COSMOS_AI/). It combines:
 
 - PDF question answering with ChromaDB retrieval, Sentence Transformers,
   PyPDF, and Ollama (`llama3.2` by default)
-- An interactive Solar System with NASA-linked planet facts
+- A cinematic home page with NASA Earth imagery, animated space effects, and
+  an interactive Three.js Solar System with selectable planets
 - A NASA Image and Video Library gallery
 - A controllable journey from the Sun to Neptune
 - Conversation history and a local PDF knowledge base

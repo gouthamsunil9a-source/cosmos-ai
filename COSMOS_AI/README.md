@@ -15,6 +15,11 @@ the Sun to Neptune.
   source document and page citations.
 - **Persistent knowledge base:** ChromaDB stores embeddings locally and avoids
   re-indexing unchanged document chunks.
+- **Cinematic home page:** NASA Earth imagery, animated space effects, subtle
+  pointer parallax, and scroll-revealed exploration sections.
+- **Interactive 3D Solar System:** Three.js renders the Sun and orbiting
+  planets; select a world for a smooth camera focus, animated distance readout,
+  NASA image, and planetary facts.
 - **NASA Space Explorer:** Search the public NASA Image and Video Library,
   browse results, and open images with their NASA archive records and available
   creator credits.
@@ -37,6 +42,7 @@ the Sun to Neptune.
 - PyPDF
 - Ollama (default model: `llama3.2`)
 - HTML, CSS, and JavaScript
+- Three.js (loaded as an ES module from jsDelivr)
 - NASA Image and Video Library API
 
 ## Requirements
